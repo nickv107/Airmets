@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { ServiceAreaMap } from "@/components/ServiceAreaMap";
+import { submitContact } from "@/lib/contact-submit";
 import { BUSINESS } from "@/lib/legal";
 import { QUOTE_SERVICES } from "@/lib/data";
 
@@ -29,20 +30,6 @@ export function Contact() {
   const [mailtoHref, setMailtoHref] = useState("");
   const [selectedService, setSelectedService] = useState(defaultService);
 
-  const buildMailtoLink = (payload: {
-    name: string;
-    email: string;
-    phone: string;
-    service: string;
-    message: string;
-  }) => {
-    const subject = encodeURIComponent(`Airmets inquiry: ${payload.service}`);
-    const body = encodeURIComponent(
-      `Name: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone}\nService: ${payload.service}\n\nProject details:\n${payload.message}`,
-    );
-    return `mailto:${BUSINESS.email}?subject=${subject}&body=${body}`;
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage("");
@@ -62,39 +49,25 @@ export function Contact() {
       service: String(data.get("service") ?? ""),
       message: String(data.get("message") ?? ""),
       website: String(data.get("website") ?? ""),
-      consent: true,
+      consent: true as const,
     };
 
     setStatus("submitting");
 
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await response.json().catch(() => ({}));
-
-      if (response.ok) {
-        setStatus("success");
-        form.reset();
-        setConsent(false);
-        return;
-      }
-
-      if (response.status === 503 && result.fallback) {
-        setMailtoHref(buildMailtoLink(payload));
-        setStatus("mailto");
-        return;
-      }
-
-      setStatus("error");
-      setErrorMessage(result.error ?? "Something went wrong. Please email us directly.");
-    } catch {
-      setMailtoHref(buildMailtoLink(payload));
-      setStatus("mailto");
+    const result = await submitContact(payload);
+    if (result.status === "success") {
+      setStatus("success");
+      form.reset();
+      setConsent(false);
+      return;
     }
+    if (result.status === "mailto") {
+      setMailtoHref(result.mailtoHref);
+      setStatus("mailto");
+      return;
+    }
+    setStatus("error");
+    setErrorMessage(result.errorMessage);
   };
 
   return (

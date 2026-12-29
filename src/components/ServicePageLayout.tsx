@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SiteFooter } from "@/components/SiteFooter";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { BUSINESS } from "@/lib/legal";
 import type { ServiceDetail } from "@/lib/services";
 
@@ -12,24 +13,9 @@ type ServicePageLayoutProps = {
 
 export function ServicePageLayout({ service, children }: ServicePageLayoutProps) {
   return (
-    <div className="min-h-screen bg-air-black text-white">
-      <header className="safe-top border-b border-air-border px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="touch-target font-display inline-flex items-center text-base font-bold text-air-red transition hover:text-air-red-glow sm:text-lg"
-          >
-            ← {BUSINESS.name}
-          </Link>
-          <Link
-            href="/#services"
-            className="touch-target inline-flex items-center text-sm text-air-muted transition hover:text-white"
-          >
-            All Services
-          </Link>
-        </div>
-      </header>
-
+    <div className="flex min-h-screen flex-col bg-air-black text-white">
+      <Navbar />
+      <main id="main" tabIndex={-1} className="flex-1">
       <section className="relative min-h-[36vh] overflow-hidden border-b border-air-border sm:min-h-[42vh]">
         <Image
           src={service.image}
@@ -49,7 +35,7 @@ export function ServicePageLayout({ service, children }: ServicePageLayoutProps)
         </div>
       </section>
 
-      <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="legal-prose space-y-12 text-air-silver leading-relaxed">
           <section>
             <h2 className="font-display mb-4 text-2xl font-bold text-white">Overview</h2>
@@ -143,9 +129,9 @@ export function ServicePageLayout({ service, children }: ServicePageLayoutProps)
             </div>
           </section>
         </div>
+      </div>
       </main>
-
-      <SiteFooter />
+      <Footer />
     </div>
   );
 }
