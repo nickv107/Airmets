@@ -69,30 +69,33 @@ export function Portfolio({ limit }: PortfolioProps) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-12 text-center"
+          className="mb-10"
         >
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-air-red">Portfolio</p>
+          <p className="mb-3 text-sm font-medium uppercase tracking-[0.14em] text-air-silver">Portfolio</p>
           {typeof limit === "number" ? (
-            <h2 className="font-display text-3xl font-bold sm:text-4xl md:text-5xl">Southern California work</h2>
+            <h2 className="text-3xl sm:text-4xl">Southern California work</h2>
           ) : (
-            <h1 className="font-display text-3xl font-bold sm:text-4xl md:text-5xl">Southern California work</h1>
+            <h1 className="text-3xl sm:text-4xl">Southern California work</h1>
           )}
-          <p className="mx-auto mt-4 max-w-2xl text-air-muted">
+          <p className="mt-4 max-w-2xl text-air-silver">
             Listing and aerial photographs from this region. Aircraft and facility sets are added
             when the client approves public use.
           </p>
         </motion.div>
 
-        <div className="mb-10 flex flex-wrap justify-center gap-2 sm:gap-3">
+        <div
+          className="mb-10 flex w-fit max-w-full flex-wrap gap-1 rounded-full border border-white/10 bg-[#101010] p-1.5"
+          role="group"
+          aria-label="Portfolio filters"
+        >
           {PORTFOLIO_FILTERS.map((cat) => (
             <button
               key={cat}
               type="button"
+              aria-pressed={filter === cat}
               onClick={() => setFilter(cat)}
-              className={`touch-target rounded-full px-4 py-2.5 text-sm font-medium transition sm:px-5 ${
-                filter === cat
-                  ? "bg-air-red text-white shadow-[0_0_20px_rgba(255,0,0,0.3)]"
-                  : "border border-air-border text-air-silver hover:border-air-red/40 hover:text-white"
+              className={`rounded-full px-4 py-2 text-sm transition ${
+                filter === cat ? "bg-white text-[#0a0a0a]" : "text-air-silver hover:text-white"
               }`}
             >
               {cat}

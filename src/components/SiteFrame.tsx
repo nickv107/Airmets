@@ -4,9 +4,11 @@ import { Navbar } from "@/components/Navbar";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-air-black text-white">
+    <div className="flex min-h-screen flex-col bg-air-black text-white">
       <Navbar />
-      <main className="pt-16 sm:pt-20">{children}</main>
+      <main id="main" tabIndex={-1} className="flex-1">
+        {children}
+      </main>
       <Footer />
     </div>
   );

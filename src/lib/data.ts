@@ -2,12 +2,12 @@ import { SITE_MEDIA } from "@/lib/media";
 import { SERVICE_DETAILS } from "@/lib/services";
 
 export const NAV_LINKS = [
-  { label: "Home", href: "/" },
+  { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
-  { label: "Portfolio", href: "/portfolio" },
+  { label: "Process", href: "/#process" },
   { label: "Service Area", href: "/service-area" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
 ] as const;
 
 const PRIMARY_SERVICE_IDS = [
