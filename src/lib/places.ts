@@ -112,7 +112,7 @@ export const CITY_PAGES: CityPage[] = [
       "Listing media, aircraft photography, and drone work offered in or near Riverside, California. Riverside Municipal Airport (RAL) sessions depend on access.",
     h1: "Listing and aircraft photography in Riverside",
     intro:
-      "Airmets offers listing photography, aircraft and facility photography, and FAA Part 107 drone work in or near Riverside. Riverside is part of the Inland Empire coverage on the service area page.",
+      "Airmets offers listing photography, aircraft and facility photography, and FAA Part 107 drone work in or near Riverside. Riverside, CA is listed on the service area page.",
     sections: [
       {
         heading: "Home listings in or near Riverside",
@@ -222,7 +222,7 @@ export const CITY_PAGES: CityPage[] = [
       "Aerial and listing photography offered in or near Palm Springs, California, plus aircraft and facility photos at Palm Springs International Airport (PSP).",
     h1: "Aerial and listing photography in Palm Springs",
     intro:
-      "Airmets offers listing photography, aircraft and facility photography, and FAA Part 107 drone work in or near Palm Springs. Palm Springs is listed with the Coachella Valley on the service area page.",
+      "Airmets offers listing photography, aircraft and facility photography, and FAA Part 107 drone work in or near Palm Springs. Palm Springs, CA is listed on the service area page.",
     sections: [
       {
         heading: "Listings in or near Palm Springs",
@@ -279,7 +279,7 @@ export const CITY_PAGES: CityPage[] = [
       "Aerial, listing, and aircraft photography offered in or near Los Angeles. A drone flight is confirmed only after an airspace check for that address.",
     h1: "Aerial and listing photography in Los Angeles",
     intro:
-      "Airmets offers aircraft listing photography, real estate listing media, facility photography, and FAA Part 107 drone work in or near Los Angeles. Greater Los Angeles is on the service area page. A drone flight is not assumed for every address.",
+      "Airmets offers aircraft listing photography, real estate listing media, facility photography, and FAA Part 107 drone work in or near Los Angeles. Los Angeles, CA is listed on the service area page. A drone flight is not assumed for every address.",
     sections: [
       {
         heading: "Listings in or near Los Angeles",

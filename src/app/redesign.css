@@ -216,6 +216,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .footer li a:hover{color:#fff}
 .footer-bottom{margin-top:48px;padding-top:24px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:13px}
 .footer-bottom a{margin-left:14px}
+.footer-areas{grid-column:1/-1}
+.footer-areas ul{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px}
+.footer-areas li{margin-bottom:0;font-size:13px;line-height:1.4}
+.footer a{overflow-wrap:anywhere}
 
 /* TABLET */
 @media (max-width:1100px){

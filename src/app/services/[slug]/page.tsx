@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ServicePageLayout } from "@/components/ServicePageLayout";
 import { BUSINESS } from "@/lib/legal";
 import { breadcrumbList, faqPageSchema, pageMetadata, SITE_URL } from "@/lib/seo";
+import { serviceAreaJsonLd } from "@/lib/service-areas";
 import { getServiceById, SERVICE_DETAILS, type ServiceDetail } from "@/lib/services";
 
 type ServicePageProps = {
@@ -63,9 +64,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
       url: SITE_URL,
       telephone: BUSINESS.phone,
       email: BUSINESS.email,
-      areaServed: { "@type": "AdministrativeArea", name: "Southern California" },
+      areaServed: serviceAreaJsonLd(),
     },
-    areaServed: { "@type": "AdministrativeArea", name: "Southern California" },
+    areaServed: serviceAreaJsonLd(),
   };
 
   return (

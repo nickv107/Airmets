@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CookiePreferencesButton } from "@/components/CookiePreferencesButton";
 import { BUSINESS } from "@/lib/legal";
+import { PUBLIC_SERVICE_AREAS } from "@/lib/service-areas";
 
 const SERVICE_LINKS = [
   { label: "Real Estate Photography & Videography", href: "/services/real-estate" },
@@ -58,12 +59,24 @@ export function Footer() {
           <div>
             <h4>Contact</h4>
             <ul>
+              <li>{BUSINESS.name}</li>
               <li>
                 <a href={`tel:${BUSINESS.phoneTel}`}>{BUSINESS.phone}</a>
               </li>
               <li>
+                <a href={BUSINESS.website}>{BUSINESS.website}</a>
+              </li>
+              <li>
                 <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>
               </li>
+            </ul>
+          </div>
+          <div className="footer-areas">
+            <h4>Service area</h4>
+            <ul>
+              {PUBLIC_SERVICE_AREAS.map((area) => (
+                <li key={area.name}>{area.name}</li>
+              ))}
             </ul>
           </div>
         </div>

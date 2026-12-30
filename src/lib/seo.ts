@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
 import { BUSINESS } from "@/lib/legal";
+import { serviceAreaJsonLd } from "@/lib/service-areas";
 
-export const SITE_URL = "https://www.airmets.com";
+export const SITE_URL = BUSINESS.website;
 
 /** Stable lastmod for pages that have no date in the content. */
 export const SEO_BUILD_DATE = "2026-12-30";
-
-export const PRIMARY_AREA_CITIES = [
-  "Corona",
-  "Riverside",
-  "Temecula",
-  "Palm Springs",
-  "Los Angeles",
-] as const;
 
 type PageMetadataInput = {
   title: string;
@@ -107,13 +100,6 @@ export function homeProfessionalServiceSchema() {
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
     image: `${SITE_URL}/og.jpg`,
-    areaServed: [
-      { "@type": "AdministrativeArea", name: "Southern California" },
-      ...PRIMARY_AREA_CITIES.map((city) => ({
-        "@type": "City",
-        name: city,
-        containedInPlace: { "@type": "State", name: "California" },
-      })),
-    ],
+    areaServed: serviceAreaJsonLd(),
   };
 }

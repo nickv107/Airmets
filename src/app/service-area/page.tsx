@@ -4,7 +4,7 @@ import { ContentPageLayout } from "@/components/ContentPageLayout";
 import { JsonLd } from "@/components/JsonLd";
 import { BUSINESS } from "@/lib/legal";
 import { AIRPORT_PAGES, CITY_PAGE_BY_NAME, CITY_PAGES } from "@/lib/places";
-import { ALL_SERVICE_CITIES, SERVICE_AREA_INTRO, SERVICE_REGIONS } from "@/lib/service-areas";
+import { PUBLIC_SERVICE_AREAS, SERVICE_AREA_INTRO, serviceAreaJsonLd } from "@/lib/service-areas";
 import { breadcrumbList, pageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,8 +18,6 @@ export const metadata: Metadata = pageMetadata({
     "Inland Empire drone services",
     "Palm Springs aerial photography",
     "Corona real estate drone",
-    "Orange County UAS",
-    "San Diego drone photographer",
   ],
 });
 
@@ -30,11 +28,7 @@ const localBusinessJsonLd = {
   url: SITE_URL,
   telephone: BUSINESS.phone,
   email: BUSINESS.email,
-  areaServed: ALL_SERVICE_CITIES.map((city) => ({
-    "@type": "City",
-    name: city,
-    containedInPlace: { "@type": "State", name: "California" },
-  })),
+  areaServed: serviceAreaJsonLd(),
   serviceType: [
     "Drone Aerial Photography",
     "Aircraft for Sale Photography",
@@ -97,45 +91,36 @@ export default function ServiceAreaPage() {
       </section>
 
       <section>
-        <h2 className="font-display mb-4 text-2xl font-bold text-white">Counties and cities</h2>
+        <h2 className="font-display mb-4 text-2xl font-bold text-white">Cities and counties</h2>
         <p>
-          Airmets regularly flies in the regions below. If your city is not listed,{" "}
+          Airmets serves the cities and counties below. If your city is not listed,{" "}
           <Link href="/contact" className="text-air-red hover:underline">
             contact us
           </Link>
           . Many nearby locations are available after an airspace and access check.
         </p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+          {PUBLIC_SERVICE_AREAS.map((area) => {
+            const href = CITY_PAGE_BY_NAME[area.name.replace(/, CA$/, "")];
+            return (
+              <li key={area.name} className="text-sm text-air-silver">
+                {href ? (
+                  <Link href={href} className="text-air-red hover:underline">
+                    {area.name}
+                  </Link>
+                ) : (
+                  area.name
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
-
-      <div className="space-y-8">
-        {SERVICE_REGIONS.map((region) => (
-          <section key={region.id} id={region.id} className="rounded-2xl border border-air-border bg-air-card/50 p-6">
-            <h3 className="font-display mb-2 text-xl font-bold text-white">{region.name}</h3>
-            <p className="mb-4 text-sm text-air-muted">{region.description}</p>
-            <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
-              {region.cities.map((city) => {
-                const href = CITY_PAGE_BY_NAME[city];
-                return (
-                  <li key={city} className="text-sm text-air-silver">
-                    {href ? (
-                      <Link href={href} className="text-air-red hover:underline">
-                        {city}, CA
-                      </Link>
-                    ) : (
-                      <>{city}, CA</>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ))}
-      </div>
 
       <section className="rounded-2xl border border-air-border bg-air-card/50 p-6">
         <h2 className="font-display mb-3 text-2xl font-bold text-white">Photography across this area</h2>
         <p className="text-air-silver">
-          Ground and aerial work is available throughout these cities. Aircraft and facility sessions are planned
+          Ground and aerial work is available throughout this service area. Aircraft and facility sessions are planned
           around airport access. Listing photography can combine interiors with a drone flight when the address
           allows it.{" "}
           <Link href="/services/aircraft-for-sale" className="text-air-red hover:underline">
