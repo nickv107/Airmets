@@ -1,4 +1,6 @@
+import { JsonLd } from "@/components/JsonLd";
 import { HomePage } from "@/components/redesign/HomePage";
+import { homeProfessionalServiceSchema } from "@/lib/seo";
 
 export default function Home() {
   return (
@@ -10,6 +12,7 @@ export default function Home() {
         type="image/webp"
         fetchPriority="high"
       />
+      <JsonLd data={homeProfessionalServiceSchema()} />
       <HomePage />
     </>
   );

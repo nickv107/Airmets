@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { LegalPage } from "@/components/LegalPage";
 import { BUSINESS, LEGAL } from "@/lib/legal";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How Airmets collects, uses, and protects your personal information under U.S. and California law.",
-  alternates: { canonical: "https://www.airmets.com/privacy" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Airmets Privacy Policy",
+  description:
+    "How Airmets collects, uses, and protects personal information for Southern California photography inquiries.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" effectiveDate={LEGAL.privacyEffectiveDate}>
+    <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy" },
+        ])}
+      />
+      <LegalPage title="Privacy Policy" effectiveDate={LEGAL.privacyEffectiveDate}>
       <p>
         {BUSINESS.name} (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates {BUSINESS.website} and
         provides commercial aerial photography and videography services in {BUSINESS.region}. This Privacy Policy
@@ -318,5 +328,6 @@ export default function PrivacyPage() {
         </p>
       </section>
     </LegalPage>
+    </>
   );
 }

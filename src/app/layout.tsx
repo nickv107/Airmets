@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { AnalyticsClicks } from "@/components/AnalyticsClicks";
 import { ConsentProvider } from "@/components/ConsentProvider";
 import { CookieConsent } from "@/components/CookieConsent";
 import "./globals.css";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ConsentProvider>
           {children}
           <CookieConsent />
+          <AnalyticsClicks />
         </ConsentProvider>
       </body>
     </html>

@@ -1,34 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPageLayout } from "@/components/ContentPageLayout";
+import { JsonLd } from "@/components/JsonLd";
 import { BUSINESS } from "@/lib/legal";
-import { ALL_SERVICE_CITIES, SERVICE_AREA_INTRO, SERVICE_REGIONS } from "@/lib/service-areas";
+import { AIRPORT_PAGES, CITY_PAGE_BY_NAME, CITY_PAGES } from "@/lib/places";
+import { PUBLIC_SERVICE_AREAS, SERVICE_AREA_INTRO, serviceAreaJsonLd } from "@/lib/service-areas";
+import { breadcrumbList, pageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://www.airmets.com";
-
-export const metadata: Metadata = {
-  title: "Service Area — Aircraft, Real Estate & Aerial Media",
+export const metadata: Metadata = pageMetadata({
+  title: "SoCal Aircraft and Aerial Coverage | Airmets",
   description:
-    "Airmets serves Los Angeles, Orange County, the Inland Empire, San Diego, Ventura, Palm Springs, and Joshua Tree with aircraft, real estate, facility, and FAA Part 107 aerial media.",
+    "Airmets offers aircraft, real estate, facility, and FAA Part 107 aerial media across Southern California, including Los Angeles, the Inland Empire, and Palm Springs.",
+  path: "/service-area",
   keywords: [
     "drone photography Southern California",
     "aerial videography Los Angeles",
     "Inland Empire drone services",
     "Palm Springs aerial photography",
     "Corona real estate drone",
-    "Orange County UAS",
-    "San Diego drone photographer",
   ],
-  alternates: { canonical: `${SITE_URL}/service-area` },
-  openGraph: {
-    title: "Southern California Service Area | Airmets",
-    description:
-      "Aircraft, real estate, facility, and drone photography across Southern California cities and counties.",
-    url: `${SITE_URL}/service-area`,
-    type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Airmets" }],
-  },
-};
+});
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
@@ -37,11 +28,7 @@ const localBusinessJsonLd = {
   url: SITE_URL,
   telephone: BUSINESS.phone,
   email: BUSINESS.email,
-  areaServed: ALL_SERVICE_CITIES.map((city) => ({
-    "@type": "City",
-    name: city,
-    containedInPlace: { "@type": "State", name: "California" },
-  })),
+  areaServed: serviceAreaJsonLd(),
   serviceType: [
     "Drone Aerial Photography",
     "Aircraft for Sale Photography",
@@ -57,45 +44,83 @@ export default function ServiceAreaPage() {
   return (
     <ContentPageLayout
       eyebrow="Service Area"
-      title="Southern California Aviation & Aerial Coverage"
+      title="Southern California aircraft, listing, and aerial coverage"
       subtitle={SERVICE_AREA_INTRO}
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+      <JsonLd data={localBusinessJsonLd} />
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Service Area", path: "/service-area" },
+        ])}
       />
 
       <section>
-        <h2 className="font-display mb-4 text-2xl font-bold text-white">Counties &amp; Cities We Serve</h2>
+        <h2 className="font-display mb-4 text-2xl font-bold text-white">City guides</h2>
         <p>
-          Airmets regularly flies in the regions below. If your city is not listed,{" "}
+          These pages describe services offered in or near each city. A flight still depends on the address, weather,
+          and access.
+        </p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+          {CITY_PAGES.map((city) => (
+            <li key={city.slug}>
+              <Link href={`/areas/${city.slug}`} className="text-air-red hover:underline">
+                {city.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display mb-4 text-2xl font-bold text-white">Airport guides</h2>
+        <p>
+          Aircraft and facility photography at these airports is planned from the ground. A drone pass is included
+          only when the FAA and the airport both allow it.
+        </p>
+        <ul className="mt-4 space-y-2">
+          {AIRPORT_PAGES.map((airport) => (
+            <li key={airport.slug}>
+              <Link href={`/airports/${airport.slug}`} className="text-air-red hover:underline">
+                {airport.name} ({airport.code})
+              </Link>
+              <span className="text-air-muted">, {airport.place}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display mb-4 text-2xl font-bold text-white">Cities and counties</h2>
+        <p>
+          Airmets serves the cities and counties below. If your city is not listed,{" "}
           <Link href="/contact" className="text-air-red hover:underline">
             contact us
           </Link>
           . Many nearby locations are available after an airspace and access check.
         </p>
+        <ul className="mt-4 grid gap-2 sm:grid-cols-2 md:grid-cols-3">
+          {PUBLIC_SERVICE_AREAS.map((area) => {
+            const href = CITY_PAGE_BY_NAME[area.name.replace(/, CA$/, "")];
+            return (
+              <li key={area.name} className="text-sm text-air-silver">
+                {href ? (
+                  <Link href={href} className="text-air-red hover:underline">
+                    {area.name}
+                  </Link>
+                ) : (
+                  area.name
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
-
-      <div className="space-y-8">
-        {SERVICE_REGIONS.map((region) => (
-          <section key={region.id} id={region.id} className="rounded-2xl border border-air-border bg-air-card/50 p-6">
-            <h3 className="font-display mb-2 text-xl font-bold text-white">{region.name}</h3>
-            <p className="mb-4 text-sm text-air-muted">{region.description}</p>
-            <ul className="grid gap-2 sm:grid-cols-2 md:grid-cols-3">
-              {region.cities.map((city) => (
-                <li key={city} className="text-sm text-air-silver">
-                  {city}, CA
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-      </div>
 
       <section className="rounded-2xl border border-air-border bg-air-card/50 p-6">
         <h2 className="font-display mb-3 text-2xl font-bold text-white">Photography across this area</h2>
         <p className="text-air-silver">
-          Ground and aerial work is available throughout these cities. Aircraft and facility sessions are planned
+          Ground and aerial work is available throughout this service area. Aircraft and facility sessions are planned
           around airport access. Listing photography can combine interiors with a drone flight when the address
           allows it.{" "}
           <Link href="/services/aircraft-for-sale" className="text-air-red hover:underline">

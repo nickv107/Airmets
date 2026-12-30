@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContentPageLayout } from "@/components/ContentPageLayout";
+import { JsonLd } from "@/components/JsonLd";
 import { BLOG_POSTS } from "@/lib/blog";
+import { breadcrumbList, pageMetadata, SITE_URL } from "@/lib/seo";
 
-const SITE_URL = "https://www.airmets.com";
-
-export const metadata: Metadata = {
-  title: "UAS & Aerial Media Blog",
+export const metadata: Metadata = pageMetadata({
+  title: "SoCal Drone and Aerial Media Blog | Airmets",
   description:
     "Guides on FAA Part 107 compliance, real estate aerial marketing, airspace planning, and professional drone production across Southern California.",
+  path: "/blog",
   keywords: [
     "UAS blog",
     "drone photography tips",
@@ -17,15 +18,7 @@ export const metadata: Metadata = {
     "LAANC airspace",
     "commercial drone workflow",
   ],
-  alternates: { canonical: `${SITE_URL}/blog` },
-  openGraph: {
-    title: "Airmets Blog — UAS & Aerial Media Insights",
-    description: "Expert articles on commercial drone operations, aerial marketing, and production workflows.",
-    url: `${SITE_URL}/blog`,
-    type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Airmets" }],
-  },
-};
+});
 
 const blogJsonLd = {
   "@context": "https://schema.org",
@@ -50,11 +43,17 @@ export default function BlogIndexPage() {
   return (
     <ContentPageLayout
       eyebrow="Blog"
-      title="UAS & Aerial Media Insights"
+      title="Drone and aerial media guides for Southern California"
       subtitle="Practical guides on FAA Part 107 compliance, real estate aerial marketing, airspace planning, and professional production workflows for Southern California clients."
       backHref="/"
     >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
+      <JsonLd data={blogJsonLd} />
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+        ])}
+      />
 
       <div className="space-y-6">
         {sorted.map((post) => (

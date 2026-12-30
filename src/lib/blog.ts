@@ -5,7 +5,9 @@ export type BlogPost = {
   category: string;
   publishedAt: string;
   readMinutes: number;
+  seoTitle: string;
   seoDescription: string;
+  relatedServices: { href: string; label: string }[];
   sections: { heading: string; paragraphs: string[] }[];
 };
 
@@ -18,8 +20,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "UAS Compliance",
     publishedAt: "2026-06-15",
     readMinutes: 6,
+    seoTitle: "Part 107 for SoCal Aerial Work | Airmets",
     seoDescription:
       "Learn what FAA Part 107 requires for commercial drone operations in Southern California and why certificated remote pilots matter for real estate and brand projects.",
+    relatedServices: [
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/services/real-estate", label: "Real estate listing media" },
+    ],
     sections: [
       {
         heading: "What is FAA Part 107?",
@@ -59,8 +66,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Real Estate",
     publishedAt: "2026-06-22",
     readMinutes: 5,
+    seoTitle: "Aerial Media for SoCal Listings | Airmets",
     seoDescription:
       "Discover how professional drone photo and video improves luxury real estate marketing in Corona, the Inland Empire, Los Angeles, and Palm Springs.",
+    relatedServices: [
+      { href: "/services/real-estate", label: "Real estate listing media" },
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+    ],
     sections: [
       {
         heading: "Context sells before the walkthrough",
@@ -99,8 +111,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "UAS Operations",
     publishedAt: "2026-07-01",
     readMinutes: 7,
+    seoTitle: "SoCal Drone Airspace Planning | Airmets",
     seoDescription:
       "A practical guide to drone airspace planning in Southern California, including LAANC authorizations, temporary flight restrictions, and mission scheduling.",
+    relatedServices: [
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/services/aviation-facilities", label: "FBO, hangar, and flight school media" },
+    ],
     sections: [
       {
         heading: "Why airspace planning starts with the address",
@@ -139,8 +156,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Production",
     publishedAt: "2026-07-08",
     readMinutes: 5,
+    seoTitle: "Drone vs Ground Photos, SoCal | Airmets",
     seoDescription:
       "Compare drone aerial photography and ground-based DSLR work for real estate, commercial, and brand campaigns in Southern California.",
+    relatedServices: [
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/services/general-photography", label: "General photography" },
+    ],
     sections: [
       {
         heading: "When aerial media is the right choice",
@@ -179,8 +201,13 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "UAS Operations",
     publishedAt: "2026-07-12",
     readMinutes: 6,
+    seoTitle: "SoCal Drone Production Workflow | Airmets",
     seoDescription:
-      "Step-by-step overview of a professional commercial drone production workflow for real estate, commercial, and custom UAS projects.",
+      "How a commercial drone production in Southern California moves from the brief to delivery, including the airspace review and the files you receive.",
+    relatedServices: [
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/services/real-estate", label: "Real estate listing media" },
+    ],
     sections: [
       {
         heading: "Discovery and feasibility",

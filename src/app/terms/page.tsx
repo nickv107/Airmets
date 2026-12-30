@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { LegalPage } from "@/components/LegalPage";
 import { BUSINESS, LEGAL } from "@/lib/legal";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms governing use of the Airmets website, aerial media, and website development services.",
-  alternates: { canonical: "https://www.airmets.com/terms" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Airmets Terms of Service",
+  description:
+    "Terms for the Airmets website and for photography and website services in Southern California.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" effectiveDate={LEGAL.termsEffectiveDate}>
+    <>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Terms of Service", path: "/terms" },
+        ])}
+      />
+      <LegalPage title="Terms of Service" effectiveDate={LEGAL.termsEffectiveDate}>
       <p>
         These Terms of Service (&quot;Terms&quot;) govern your use of {BUSINESS.website} and any inquiry or service
         engagement with {BUSINESS.name}. By using this website or submitting a contact request, you agree to these
@@ -153,5 +163,6 @@ export default function TermsPage() {
         </p>
       </section>
     </LegalPage>
+    </>
   );
 }

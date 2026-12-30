@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
 import { SiteFrame } from "@/components/SiteFrame";
 import { SERVICES } from "@/lib/data";
 import { BUSINESS } from "@/lib/legal";
+import { breadcrumbList, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata: Metadata = pageMetadata({
+  title: "About Airmets in Southern California",
   description:
     "Airmets is a Southern California studio for aircraft listing photography, real estate listing media, aviation facilities, and FAA Part 107 drone work.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <SiteFrame>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
         <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-air-red">About</p>
-        <h1 className="font-display text-4xl font-bold sm:text-5xl">The studio behind the four services</h1>
+        <h1 className="font-display text-4xl font-bold sm:text-5xl">
+          Aircraft, listing, and aerial photography in Southern California
+        </h1>
         <div className="mt-8 space-y-5 text-lg leading-relaxed text-air-silver">
           <p>
             Airmets photographs aircraft that are for sale, homes and estates that are going on the market, and

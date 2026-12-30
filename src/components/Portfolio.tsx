@@ -10,6 +10,11 @@ type PortfolioProps = {
   limit?: number;
 };
 
+function portfolioAlt(item: { title: string; category: string; location: string }) {
+  const kind = item.category === "Aerial" ? "Aerial photograph" : "Listing photograph";
+  return `${kind}: ${item.title} (${item.location})`;
+}
+
 export function Portfolio({ limit }: PortfolioProps) {
   const [filter, setFilter] = useState<string>("All");
   const [lightbox, setLightbox] = useState<(typeof PORTFOLIO_ITEMS)[number] | null>(null);
@@ -75,7 +80,9 @@ export function Portfolio({ limit }: PortfolioProps) {
           {typeof limit === "number" ? (
             <h2 className="text-3xl sm:text-4xl">Southern California work</h2>
           ) : (
-            <h1 className="text-3xl sm:text-4xl">Southern California work</h1>
+            <h1 className="text-3xl sm:text-4xl">
+              Aircraft, listing, and aerial work in Southern California
+            </h1>
           )}
           <p className="mt-4 max-w-2xl text-air-silver">
             Listing and aerial photographs from this region. Aircraft and facility sets are added
@@ -120,7 +127,7 @@ export function Portfolio({ limit }: PortfolioProps) {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={item.image}
-                    alt={item.title}
+                    alt={portfolioAlt(item)}
                     fill
                     className="object-cover transition duration-500 group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -169,7 +176,7 @@ export function Portfolio({ limit }: PortfolioProps) {
               <div className="relative min-h-0 flex-1 overflow-auto">
                 <Image
                   src={lightbox.image}
-                  alt={lightbox.title}
+                  alt={portfolioAlt(lightbox)}
                   width={1600}
                   height={1000}
                   className="mx-auto h-auto max-h-[55dvh] w-full max-w-full object-contain sm:max-h-[65dvh] sm:w-auto"

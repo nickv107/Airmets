@@ -44,7 +44,8 @@ export function HomePage() {
               Southern California <span className="sep">/</span> FAA Part 107 certificated remote pilot
             </p>
             <h1>
-              Real estate photography, videography, and <span className="accent">aircraft listing</span> photography.
+              Real estate photography, videography, and <span className="accent">aircraft listing</span> photography
+              in Southern California.
             </h1>
             <div className="hero-row">
               <p className="lead">
@@ -65,7 +66,7 @@ export function HomePage() {
             <figure className="showcase">
               <div className="showcase-bar">
                 <span className="showcase-title">
-                  <Image src="/redesign/logo-icon-crop.png" alt="" width={463} height={303} /> AirMets aerial work
+                  <Image src="/redesign/logo-icon-crop.png" alt="" width={463} height={303} /> Airmets aerial work
                 </span>
                 <span className="showcase-tags">
                   <span>4K aerial video</span>
@@ -273,7 +274,7 @@ export function HomePage() {
               <div className="cert-card">
                 <div className="cert-top">
                   <Image src="/redesign/logo-icon-crop.png" alt="" width={463} height={303} />
-                  <span>AirMets flight check</span>
+                  <span>Airmets flight check</span>
                 </div>
                 <dl>
                   <div>
