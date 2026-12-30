@@ -29,7 +29,9 @@ export function ServicePageLayout({ service, children }: ServicePageLayoutProps)
         <div className="relative mx-auto flex min-h-[36vh] max-w-5xl items-end px-4 py-10 sm:min-h-[42vh] sm:px-6 sm:py-12 lg:px-8">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.3em] text-air-red">Service</p>
-            <h1 className="font-display max-w-3xl text-2xl font-bold sm:text-4xl md:text-5xl">{service.title}</h1>
+            <h1 className="font-display max-w-3xl text-2xl font-bold sm:text-4xl md:text-5xl">
+              {service.h1 ?? service.title}
+            </h1>
             <p className="mt-4 max-w-2xl text-base text-air-silver sm:text-lg">{service.tagline}</p>
           </div>
         </div>

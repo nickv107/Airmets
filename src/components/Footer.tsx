@@ -24,7 +24,7 @@ export function Footer() {
       <footer className="footer">
         <div className="rds-container footer-grid">
           <div className="footer-brand">
-            <Image src="/redesign/logo-full-crop.png" alt="AirMets" width={1060} height={256} />
+            <Image src="/redesign/logo-full-crop.png" alt="Airmets" width={1060} height={256} />
             <p>
               Aviation and aerial media
               <br />

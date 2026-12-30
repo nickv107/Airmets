@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/JsonLd";
 import { ServicePageLayout } from "@/components/ServicePageLayout";
 import { BUSINESS } from "@/lib/legal";
+import { breadcrumbList, faqPageSchema, pageMetadata, SITE_URL } from "@/lib/seo";
 import { getServiceById, SERVICE_DETAILS, type ServiceDetail } from "@/lib/services";
-
-const SITE_URL = "https://www.airmets.com";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -26,23 +26,17 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return { title: "Service Not Found" };
   }
 
-  const title = service.seoTitle ?? service.title;
+  const title = service.seoTitle ?? `${service.title} | Airmets`;
   const description = service.seoDescription ?? service.tagline;
-  const url = serviceUrl(service);
 
-  return {
+  return pageMetadata({
     title,
     description,
+    path: `/services/${service.id}`,
     keywords: service.keywords,
-    alternates: { canonical: url },
-    openGraph: {
-      title,
-      description,
-      url,
-      type: "website",
-      images: [{ url: service.image, alt: service.title }],
-    },
-  };
+    image: service.image,
+    imageAlt: service.imageAlt ?? service.title,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
@@ -58,7 +52,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: service.seoTitle ?? service.title,
+    name: service.h1 ?? service.title,
     serviceType: service.title,
     description,
     url,
@@ -73,20 +67,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
     },
     areaServed: { "@type": "AdministrativeArea", name: "Southern California" },
   };
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: service.faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <JsonLd data={serviceJsonLd} />
+      {service.faqs.length > 0 ? <JsonLd data={faqPageSchema(service.faqs)} /> : null}
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: service.title, path: `/services/${service.id}` },
+        ])}
+      />
       <ServicePageLayout service={service} />
     </>
   );

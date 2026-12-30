@@ -44,10 +44,10 @@ export function Navbar() {
       </a>
       <header className={open ? "nav-wrap is-open" : "nav-wrap"}>
         <nav className="nav" aria-label="Primary">
-          <Link className="brand" href="/" aria-label="AirMets home" onClick={close}>
+          <Link className="brand" href="/" aria-label="Airmets home" onClick={close}>
             <Image
               src="/redesign/logo-full-crop.png"
-              alt="AirMets"
+              alt="Airmets"
               width={1060}
               height={256}
               loading="eager"

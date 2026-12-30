@@ -15,6 +15,8 @@ export type ServiceDetail = {
   faqs: { question: string; answer: string }[];
   seoTitle?: string;
   seoDescription?: string;
+  /** Visible H1. Falls back to title. */
+  h1?: string;
   keywords?: string[];
   quoteTitle?: string;
   quoteBody?: string;
@@ -28,6 +30,11 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     id: "drone-aerial",
     title: "Drone Aerial Photography & Videography",
     primary: true,
+    h1: "Drone Photography in Southern California",
+    seoTitle: "Drone Photography in SoCal | Airmets",
+    seoDescription:
+      "Drone photography in Southern California by an FAA Part 107 remote pilot. Aerial stills and 4K video when the site can be flown.",
+    imageAlt: "Aerial view of a campus with rooftop solar",
     tagline: "The aerial layer for aircraft, listings, and facilities, flown only when the site allows it.",
     description:
       "FAA Part 107 drone stills and 4K video that support the listing and facility work, plus standalone aerials when a Southern California site can be flown.",
@@ -82,16 +89,18 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       { href: "/services/aircraft-for-sale", label: "Aircraft for sale photography" },
       { href: "/services/aviation-facilities", label: "FBO, hangar, and flight school media" },
       { href: "/services/real-estate", label: "Real estate listing media" },
+      { href: "/service-area", label: "Southern California service area" },
     ],
   },
   {
     id: "aircraft-for-sale",
     primary: true,
     title: "Aircraft for Sale Photography",
-    seoTitle: "Aircraft for Sale Photography in Southern California",
+    h1: "Aircraft for Sale Photography in Southern California",
+    seoTitle: "Aircraft Listing Photos, SoCal | Airmets",
     tagline: "Ramp and hangar listing photos that show the aircraft the way a buyer needs to see it.",
     seoDescription:
-      "Aircraft for sale photography in Southern California. Exterior, cabin, flight deck, and detail sets for brokers, owners, and flight departments.",
+      "Aircraft listing photography in Southern California. Exterior, cabin, flight deck, and detail photos for brokers, owners, and flight departments.",
     description:
       "Listing photography for aircraft on the ramp or in the hangar — exterior, cabin, flight deck, and detail coverage prepared for broker pages and sales listings.",
     keywords: [
@@ -103,7 +112,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       "Chino aircraft photography",
     ],
     image: SITE_MEDIA.services.aircraftForSale,
-    imageAlt: "Sunrise above a cloud layer",
+    imageAlt: "Sunrise above a cloud layer, with people on a mountain road",
     icon: "plane",
     overview:
       "Airmets photographs aircraft that are for sale or due for a marketing refresh. A standard session is shot from the ground, on the ramp or inside the hangar, with permission from the owner, FBO, or airport. Coverage walks a buyer from the first exterior angle through the cabin, flight deck, and the details that support the listing. A drone orbit is added only when FAA authorization and the airport both allow it.",
@@ -165,8 +174,9 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       "Share the airport, when the aircraft is available, and whether you need exterior, cabin, or both. We typically respond within one business day.",
     related: [
       { href: "/services/aviation-facilities", label: "FBO, hangar, and flight school media" },
+      { href: "/services/real-estate", label: "Real estate listing media" },
       { href: "/services/drone-aerial", label: "Drone aerial photography" },
-      { href: "/services/website-development", label: "Website for the photos (add-on)" },
+      { href: "/service-area", label: "Southern California service area" },
       { href: "/contact", label: "Request a quote" },
     ],
   },
@@ -174,10 +184,11 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     id: "real-estate",
     title: "Real Estate Listing Media",
     primary: true,
-    seoTitle: "Real Estate Listing Media in Southern California",
+    h1: "Real Estate Listing Media in the Inland Empire",
+    seoTitle: "Inland Empire Listing Photos | Airmets",
     tagline: "Ground listing photos and aerial coverage, booked as one visit when the address allows both.",
     seoDescription:
-      "Real estate listing media in Southern California. Interiors, exteriors, twilight, and FAA Part 107 aerial stills and 4K video for agents and builders.",
+      "Real estate photography in the Inland Empire and Southern California. Interiors, exteriors, twilight, and drone stills when the address can be flown.",
     description:
       "Interior, exterior, and twilight listing photos, plus aerial stills and 4K video when the property can be flown.",
     keywords: [
@@ -189,7 +200,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       "real estate photography Palm Springs",
     ],
     image: SITE_MEDIA.services.realEstate,
-    imageAlt: "Estate frontage from the air",
+    imageAlt: "Aerial view of an estate frontage",
     icon: "home",
     overview:
       "Airmets builds the listing set from the ground and from the air. Ground photos cover interiors, exteriors, and the details a buyer uses to judge the house. Twilight is available when it is on the schedule. Aerial stills and a short 4K clip show the lot, the approach, and the surroundings, and they are included only after the airspace check says the address can be flown. One booking can cover both when daylight and access allow.",
@@ -251,8 +262,9 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     quoteBody:
       "Share the address, the listing date, and whether you want interiors, twilight, or aerials. We reply with a written quote, usually within one business day.",
     related: [
+      { href: "/services/aircraft-for-sale", label: "Aircraft for sale photography" },
+      { href: "/services/aviation-facilities", label: "FBO, hangar, and flight school media" },
       { href: "/services/drone-aerial", label: "Drone aerial photography" },
-      { href: "/services/website-development", label: "Website for the photos (add-on)" },
       { href: "/service-area", label: "Southern California service area" },
       { href: "/contact", label: "Request a quote" },
     ],
@@ -261,10 +273,11 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     id: "aviation-facilities",
     title: "FBO, Hangar & Flight School Media",
     primary: true,
-    seoTitle: "FBO and Hangar Photography in Southern California",
+    h1: "FBO and Hangar Photography in Southern California",
+    seoTitle: "FBO and Hangar Photos, SoCal | Airmets",
     tagline: "Facility photography for the ramp, the lobby, the training floor, and the shop.",
     seoDescription:
-      "Photography for FBOs, hangars, flight schools, and maintenance shops across Southern California. Ramp, lobby, classroom, and shop coverage.",
+      "FBO and hangar photography in Southern California. Ramp, lobby, flight school, and shop photos planned around access.",
     description:
       "Photography for FBOs, hangars, flight schools, and maintenance shops, including lobbies, ramps, and training or shop spaces.",
     keywords: [
@@ -276,7 +289,7 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
       "Chino FBO photographer",
     ],
     image: SITE_MEDIA.services.aviationFacilities,
-    imageAlt: "Shop buildings and a work yard below green hills",
+    imageAlt: "Aerial view of shop buildings and a work yard below green hills",
     icon: "hangar",
     overview:
       "Airmets photographs aviation businesses that need current pictures of the place itself. That includes FBO lobbies and ramps, hangar interiors, flight-school classrooms and aircraft lines, and maintenance shops. The work is planned around badges, escorts, and the parts of the field that are off limits. Drone coverage of an airport is included only when FAA authorization and the airport both allow it. Most facility sessions are ground photography for that reason.",
@@ -339,13 +352,19 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
     related: [
       { href: "/services/aircraft-for-sale", label: "Aircraft for sale photography" },
       { href: "/services/drone-aerial", label: "Drone aerial photography" },
-      { href: "/services/website-development", label: "Website for the photos (add-on)" },
+      { href: "/services/real-estate", label: "Real estate listing media" },
+      { href: "/service-area", label: "Southern California service area" },
       { href: "/contact", label: "Request a quote" },
     ],
   },
   {
     id: "commercial",
     title: "Commercial & Event Videography",
+    h1: "Commercial and Event Videography in Southern California",
+    seoTitle: "Commercial Event Video, SoCal | Airmets",
+    seoDescription:
+      "Commercial and event videography in Southern California. Brand films and venue coverage, with aerial motion when the location allows it.",
+    imageAlt: "Aerial view of a commercial campus",
     tagline: "Brand films, venues, and events captured with dynamic aerial motion.",
     description:
       "Dynamic brand films, venue coverage, and event storytelling with smooth tracking shots and professional post-production.",
@@ -396,10 +415,20 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
           "Aerial is our specialty, but we can coordinate hybrid packages that combine drone and ground capture for a unified deliverable. Ask when requesting a quote.",
       },
     ],
+    related: [
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/services/custom", label: "Custom media production" },
+      { href: "/service-area", label: "Southern California service area" },
+    ],
   },
   {
     id: "custom",
     title: "Custom Media Production",
+    h1: "Custom Media Production in Southern California",
+    seoTitle: "Custom Aerial Media, SoCal | Airmets",
+    seoDescription:
+      "Custom aerial and ground media in Southern California for developers, hospitality groups, and multi-site projects.",
+    imageAlt: "Aerial view of a valley neighborhood",
     tagline: "Flexible aerial packages built around your timeline and deliverables.",
     description:
       "Tailored aerial and ground-based photo/video packages for developers, hospitality, construction progress, and private clients.",
@@ -450,10 +479,20 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
           "Yes. Confidential projects are welcome. Note any NDA or embargo requirements when you submit a quote request.",
       },
     ],
+    related: [
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/services/commercial", label: "Commercial and event videography" },
+      { href: "/service-area", label: "Southern California service area" },
+    ],
   },
   {
     id: "general-photography",
     title: "General Photography",
+    h1: "General Photography in Southern California",
+    seoTitle: "On-Location Photos, SoCal | Airmets",
+    seoDescription:
+      "On-location photography in Southern California for portraits, landscapes, and editorial work, separate from listing and aircraft sessions.",
+    imageAlt: "Desert buttes beside a highway under a blue sky",
     tagline: "Ground-based DSLR capture for portraits, landscapes, travel, and brand storytelling.",
     description:
       "Professional on-location photography with full-frame DSLR and mirrorless cameras — portraits, landscapes, architecture, and editorial coverage beyond the drone.",
@@ -504,14 +543,21 @@ export const SERVICE_DETAILS: ServiceDetail[] = [
           "Listing interiors, exteriors, and twilight are covered under real estate photography. Aircraft listing photos are covered under aircraft for sale photography. General photography stays with portraits, landscapes, and on-location editorial work.",
       },
     ],
+    related: [
+      { href: "/services/real-estate", label: "Real estate listing media" },
+      { href: "/services/drone-aerial", label: "Drone aerial photography" },
+      { href: "/service-area", label: "Southern California service area" },
+    ],
   },
   {
     id: "website-development",
     title: "Website Development",
-    seoTitle: "Website Development in Southern California",
+    h1: "Website Development in Southern California",
+    seoTitle: "Website Development, SoCal | Airmets",
     tagline: "Custom marketing websites built to load fast and show up in search.",
     seoDescription:
-      "Website development for Southern California businesses. Airmets designs and builds fast marketing sites for real estate, practices, and local brands.",
+      "Website development in Southern California. Marketing sites for local businesses, with pages built around the services you sell.",
+    imageAlt: "Browser preview of an Airmets marketing site over a home exterior",
     description:
       "Custom marketing websites for real estate teams, professional practices, and local brands — with search-ready pages, mobile layouts, and a clear way to request a quote.",
     keywords: [

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentPageLayout } from "@/components/ContentPageLayout";
+import { JsonLd } from "@/components/JsonLd";
 import { BLOG_POSTS, getBlogPost } from "@/lib/blog";
-
-const SITE_URL = "https://www.airmets.com";
+import { breadcrumbList, pageMetadata, SITE_URL } from "@/lib/seo";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -22,20 +22,14 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return { title: "Article Not Found" };
   }
 
-  return {
-    title: post.title,
+  return pageMetadata({
+    title: post.seoTitle,
     description: post.seoDescription,
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.publishedAt,
     keywords: [post.category, "UAS", "drone photography", "Southern California", "FAA Part 107"],
-    alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
-    openGraph: {
-      title: post.title,
-      description: post.seoDescription,
-      url: `${SITE_URL}/blog/${post.slug}`,
-      type: "article",
-      publishedTime: post.publishedAt,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Airmets" }],
-    },
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -65,7 +59,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       backHref="/blog"
       backLabel="Blog"
     >
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={articleJsonLd} />
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Home", path: "/" },
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
 
       <p className="text-sm text-air-muted">
         {new Date(post.publishedAt).toLocaleDateString("en-US", {
@@ -89,31 +90,18 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       ))}
 
       <section className="rounded-2xl border border-air-border bg-air-card p-6">
-        <h2 className="font-display mb-3 text-xl font-bold text-white">Related Resources</h2>
+        <h2 className="font-display mb-3 text-xl font-bold text-white">Related services</h2>
         <ul className="space-y-2 text-sm">
+          {post.relatedServices.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} className="text-air-red hover:underline">
+                {link.label}
+              </Link>
+            </li>
+          ))}
           <li>
             <Link href="/service-area" className="text-air-red hover:underline">
               Southern California service area
-            </Link>
-          </li>
-          <li>
-            <Link href="/services/aircraft-for-sale" className="text-air-red hover:underline">
-              Aircraft for sale photography
-            </Link>
-          </li>
-          <li>
-            <Link href="/services/real-estate" className="text-air-red hover:underline">
-              Real estate listing media
-            </Link>
-          </li>
-          <li>
-            <Link href="/services/aviation-facilities" className="text-air-red hover:underline">
-              FBO, hangar, and flight school media
-            </Link>
-          </li>
-          <li>
-            <Link href="/services/drone-aerial" className="text-air-red hover:underline">
-              Drone aerial photography
             </Link>
           </li>
           <li>
